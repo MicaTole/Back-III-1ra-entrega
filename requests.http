@@ -1,0 +1,68 @@
+@host = http://localhost:8080
+@contentType = application/json
+
+### Home - Información de Endpoints
+GET {{host}}/
+
+###
+### MOCKING ENDPOINTS
+###
+
+### 1. GET - Generar 50 mascotas (sin insertar en BD)
+GET {{host}}/api/mocks/mockingpets
+
+###
+
+### 2. GET - Generar usuarios (50 por defecto)
+GET {{host}}/api/mocks/mockingusers
+
+###
+
+### 3. GET - Generar usuarios (cantidad personalizada)
+GET {{host}}/api/mocks/mockingusers?cantidad=100
+
+###
+
+### 4. POST - Generar e insertar datos en BD
+POST {{host}}/api/mocks/generateData
+Content-Type: {{contentType}}
+
+{
+  "users": 5,
+  "pets": 10
+}
+
+###
+
+### 5. POST - Generar e insertar muchos datos
+POST {{host}}/api/mocks/generateData
+Content-Type: {{contentType}}
+
+{
+  "users": 50,
+  "pets": 50
+}
+
+###
+### USUARIOS ENDPOINTS - VERIFICACIÓN
+###
+
+### 6. GET - Obtener todos los usuarios
+GET {{host}}/api/users
+
+###
+
+### 7. GET - Obtener usuario por ID
+GET {{host}}/api/users/[reemplazar_con_id_usuario]
+
+###
+### MASCOTAS ENDPOINTS - VERIFICACIÓN
+###
+
+### 8. GET - Obtener todas las mascotas
+GET {{host}}/api/pets
+
+###
+
+### 9. GET - Obtener mascota por ID
+GET {{host}}/api/pets/[reemplazar_con_id_mascota]
