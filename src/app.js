@@ -1,9 +1,14 @@
 const express = require('express');
 const connectDB = require('./config/database');
 const mocksRouter = require('./routes/mocks.router');
+const adoptionRouter = require('./routes/adoption.router');
 const userService = require('./services/userService');
 const petService = require('./services/petService');
 require('dotenv').config();
+
+// swagger
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./config/swagger.json');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -17,6 +22,10 @@ connectDB();
 
 
 app.use('/api/mocks', mocksRouter);
+app.use('/api/adoptions', adoptionRouter);
+
+// swagger ui
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 
 app.get('/api/users', async (req, res) => {
@@ -114,7 +123,11 @@ app.get('/', (req, res) => {
       getAllUsers: 'GET /api/users',
       getUserById: 'GET /api/users/:id',
       getAllPets: 'GET /api/pets',
-      getPetById: 'GET /api/pets/:id'
+      getPetById: 'GET /api/pets/:id',
+      adoptPet: 'POST /api/adoptions',
+      returnPet: 'DELETE /api/adoptions/:petId',
+      userPets: 'GET /api/adoptions/user/:userId',
+      swaggerDocs: 'GET /api/docs'
     }
   });
 });

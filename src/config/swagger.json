@@ -1,0 +1,199 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Mocking API",
+    "version": "1.0.0",
+    "description": "API para gestionar usuarios, mascotas y adopciones con generador de mocks"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Servidor local"
+    }
+  ],
+  "paths": {
+    "/api/mocks/mockingpets": {
+      "get": {
+        "summary": "Genera mascotas de ejemplo",
+        "responses": {
+          "200": {
+            "description": "Lista de mascotas generadas"
+          }
+        }
+      }
+    },
+    "/api/mocks/mockingusers": {
+      "get": {
+        "summary": "Genera usuarios de ejemplo",
+        "parameters": [
+          {
+            "name": "cantidad",
+            "in": "query",
+            "schema": { "type": "integer", "default": 50 }
+          }
+        ],
+        "responses": { "200": { "description": "Lista de usuarios generados" } }
+      }
+    },
+    "/api/mocks/generateData": {
+      "post": {
+        "summary": "Inserta datos de usuarios y mascotas",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "users": { "type": "integer" },
+                  "pets": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Datos insertados" } }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "summary": "Obtiene todos los usuarios",
+        "responses": {
+          "200": {
+            "description": "Lista de usuarios",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/UsersResponse" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "summary": "Obtiene un usuario por ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Usuario encontrado" },
+          "404": { "description": "Usuario no encontrado" }
+        }
+      }
+    },
+    "/api/pets": {
+      "get": {
+        "summary": "Obtiene todas las mascotas",
+        "responses": { "200": { "description": "Lista de mascotas" } }
+      }
+    },
+    "/api/pets/{id}": {
+      "get": {
+        "summary": "Obtiene una mascota por ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Mascota encontrada" },
+          "404": { "description": "Mascota no encontrada" }
+        }
+      }
+    },
+    "/api/adoptions": {
+      "post": {
+        "summary": "Adoptar una mascota",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": { "type": "string" },
+                  "petId": { "type": "string" }
+                },
+                "required": ["userId", "petId"]
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Mascota adoptada" } }
+      }
+    },
+    "/api/adoptions/{petId}": {
+      "delete": {
+        "summary": "Devolver una mascota adoptada",
+        "parameters": [
+          {
+            "name": "petId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Mascota devuelta" } }
+      }
+    },
+    "/api/adoptions/user/{userId}": {
+      "get": {
+        "summary": "Obtiene las mascotas adoptadas por un usuario",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": { "200": { "description": "Lista de mascotas del usuario" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Pet": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "name": { "type": "string" },
+          "specie": { "type": "string" },
+          "birthDate": { "type": "string", "format": "date" },
+          "adopted": { "type": "boolean" },
+          "owner": { "type": "string" }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "first_name": { "type": "string" },
+          "last_name": { "type": "string" },
+          "email": { "type": "string" },
+          "age": { "type": "integer" }
+        }
+      },
+      "UsersResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "message": { "type": "string" },
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/User" }
+          }
+        }
+      }
+    }
+  }
+}
